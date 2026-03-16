@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla de unidad MUCAMPAZ para Moodle</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #F4F7F2;
+            font-family: "Inter", sans-serif;
+            line-height: 1.5;
+            color: #1e2b1c;
+            padding: 1rem; /* Reducido para móviles */
+        }
+
+        .plantilla-mucampaz {
+            max-width: 1300px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 1.5rem; /* Ligeramente más pequeño en móviles */
+            box-shadow: 0 20px 40px -10px rgba(29, 77, 59, 0.2);
+            overflow: hidden;
+            border: 1px solid rgba(42, 110, 79, 0.15);
+        }
+
+        .encabezado-modulo {
+            background: linear-gradient(95deg, #1D4D3B 0%, #2A6E4F 100%);
+            padding: 1.2rem 1.5rem; /* Padding reducido */
+            color: white;
+            border-bottom: 4px solid #F3B33D;
+        }
+        .encabezado-modulo h1 {
+            font-size: 1.5rem; /* Tamaño base */
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+            word-break: break-word; /* Evita desbordes */
+        }
+
+        .vista-previa {
+            padding: 1.5rem 1.2rem; /* Padding responsivo */
+            background: white;
+        }
+
+        .pestanas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            border-bottom: 2px solid #d4dcd0;
+            padding-bottom: 0.2rem;
+            margin-top: 0.5rem;
+        }
+        .btn-pestana {
+            background: none;
+            border: none;
+            padding: 0.6rem 1rem; /* Reducido */
+            font-size: 0.9rem; /* Base */
+            font-weight: 600;
+            border-radius: 30px 30px 0 0;
+            color: #4a5f4a;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            flex: 0 1 auto; /* Permite que se encojan */
+            white-space: nowrap; /* Evita que el texto se rompa */
+        }
+        .btn-pestana i {
+            font-size: 1rem;
+            color: #2A6E4F;
+        }
+        .btn-pestana.activa {
+            background-color: #1D4D3B;
+            color: white;
+        }
+        .btn-pestana.activa i {
+            color: #F3B33D;
+        }
+        .btn-pestana:hover:not(.activa) {
+            background-color: #e0f0da;
+        }
+
+        .contenido-pestana {
+            padding: 1.5rem 0 0.5rem 0;
+        }
+        .proposito-fijo {
+            background-color: #ecf3e8;
+            padding: 0.8rem 1.2rem;
+            border-radius: 40px;
+            color: #1D4D3B;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            border-left: 5px solid #F3B33D;
+            font-size: 0.9rem;
+            max-width: 100%;
+            word-break: break-word;
+        }
+        .proposito-fijo i {
+            margin-right: 0.5rem;
+            color: #F3B33D;
+        }
+
+        .recursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .tarjeta-recurso {
+            background: #F9FBF8;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1rem;
+            box-shadow: 0 4px 12px rgba(0, 20, 10, 0.08);
+            border: 1px solid rgba(42, 110, 79, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .tarjeta-recurso:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -10px rgba(29,77,59,0.2);
+            border-color: #F3B33D;
+        }
+        .tarjeta-recurso .recurso-icono {
+            font-size: 1.6rem;
+            color: #2A6E4F;
+            margin-bottom: 0.5rem;
+        }
+        .tarjeta-recurso h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1D4D3B;
+            margin-bottom: 0.3rem;
+            word-break: break-word;
+        }
+        .tarjeta-recurso .recurso-tipo {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: #F3B33D20;
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            color: #1D4D3B;
+            font-weight: 600;
+            margin: 0.4rem 0 0.3rem 0;
+        }
+        .tarjeta-recurso p {
+            color: #2d3f2d;
+            font-size: 0.85rem;
+            word-break: break-word;
+        }
+
+        .datos-modulo-detalle {
+            background: #F4F7F2;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+        }
+        .datos-modulo-detalle p {
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            word-break: break-word;
+        }
+        .datos-modulo-detalle strong {
+            color: #1D4D3B;
+            font-weight: 700;
+        }
+        .datos-modulo-detalle ul {
+            margin-left: 1.2rem;
+            color: #1D4D3B;
+        }
+        .datos-modulo-detalle li {
+            margin-bottom: 0.5rem;
+            word-break: break-word;
+        }
+
+        .cierre-elementos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        .cierre-card {
+            background: #F4F7F2;
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            flex: 1 1 180px;
+            border-left: 6px solid #F3B33D;
+        }
+        .cierre-card h4 {
+            font-size: 1.1rem;
+            margin: 0.5rem 0 0.3rem;
+        }
+        .cierre-card p {
+            font-size: 0.85rem;
+        }
+        .cierre-card i {
+            font-size: 1.8rem;
+        }
+
+        footer {
+            background-color: #1D4D3B;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.8rem;
+        }
+        footer a {
+            color: #F3B33D;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Modal responsivo */
+        #instruccionesModal {
+            width: 90%;
+            max-width: 500px;
+            padding: 1.5rem;
+            top: 10%;
+            left: 5%;
+            transform: none;
+            margin: 0 auto;
+        }
+        #instruccionesModal h3 {
+            font-size: 1.2rem;
+        }
+        #instruccionesModal p {
+            font-size: 0.9rem;
+        }
+        #instruccionesModal button {
+            width: 100%;
+            padding: 0.8rem;
+        }
+
+        /* Media queries específicas */
+        @media (max-width: 600px) {
+            body {
+                padding: 0.5rem;
+            }
+            .plantilla-mucampaz {
+                border-radius: 1rem;
+            }
+            .encabezado-modulo h1 {
+                font-size: 1.3rem;
+            }
+            .btn-pestana {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+                white-space: normal; /* Permite que el texto se rompa */
+                text-align: center;
+                flex: 1 1 auto; /* Ocupa el ancho disponible */
+            }
+            .btn-pestana i {
+                font-size: 0.9rem;
+            }
+            .pestanas {
+                gap: 0.2rem;
+            }
+            .proposito-fijo {
+                font-size: 0.8rem;
+                padding: 0.6rem 1rem;
+            }
+            .recursos-grid {
+                grid-template-columns: 1fr; /* Una sola columna */
+            }
+            .datos-modulo-detalle {
+                padding: 1rem;
+            }
+            .cierre-card {
+                flex: 1 1 100%; /* Apilar verticalmente */
+            }
+        }
+
+        /* Para pantallas muy pequeñas (menos de 400px) */
+        @media (max-width: 400px) {
+            .btn-pestana {
+                font-size: 0.7rem;
+                padding: 0.4rem 0.5rem;
+            }
+            .btn-pestana i {
+                display: none; /* Ocultar iconos si es necesario para ahorrar espacio */
+            }
+            .encabezado-modulo h1 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="plantilla-mucampaz">
+
+    <div class="encabezado-modulo">
+        <h1>Módulo 1: Emprendimiento y Liderazgo</h1>
+    </div>
+
+    <div class="vista-previa">
+
+        <div class="pestanas">
+            <button class="btn-pestana activa" data-pestana="1"><i class="fa-regular fa-rectangle-list"></i> Datos módulo</button>
+            <button class="btn-pestana" data-pestana="2"><i class="fa-solid fa-link"></i> Conecta</button>
+            <button class="btn-pestana" data-pestana="3"><i class="fa-solid fa-book-open"></i> Aprende</button>
+            <button class="btn-pestana" data-pestana="4"><i class="fa-solid fa-map-location-dot"></i> Aplica</button>
+            <button class="btn-pestana" data-pestana="5"><i class="fa-regular fa-circle-check"></i> Cierre</button>
+        </div>
+
+        <!-- Pestaña 1: Datos módulo -->
+        <div id="pestana1" class="contenido-pestana" style="display: block;">
+            <div class="proposito-fijo"><i class="fa-regular fa-eye"></i> Información general del módulo</div>
+            <div class="datos-modulo-detalle">
+                <p><strong>📘 Título: Módulo 1: Emprendimiento y Liderazgo</strong></p>
+                <p><strong>🎯 Objetivo:</strong> Fortalecer la autonomía económica y las capacidades de gestión financiera y comercial de las lideresas para el éxito de sus iniciativas forestales.</p>
+                <p><strong>🏷️ Unidades:</strong></p>
+                <ul style="margin-left: 1.2rem; list-style-type: disc;">
+                    <li><strong>U1:</strong> Emprendimientos verdes y oportunidades de negocio.</li>
+                    <li><strong>U2:</strong> Escuela de Liderazgo y Educación financiera</li>
+                    <li><strong>U3:</strong> Comercialización de productos y subproductos forestales</li>
+                </ul>
+                <br>
+                <p><strong>🧩 Competencias por unidad:</strong></p>
+                <ul style="margin-left: 1.2rem; list-style-type: disc;">
+                    <li><strong>U1: Emprendimientos verdes y oportunidades de negocio:</strong> Las participantes aprenden a identificar oportunidades de negocios verdes, diseñar proyectos sostenibles y aplicar herramientas prácticas como el Canvas, generando valor económico, social y ambiental en sus comunidades.</li>
+                    <li><strong>U2: Escuela de Liderazgo y Educación financiera:</strong> Las participantes fortalecen su liderazgo personal y comunitario, gestionan sus recursos financieros de manera responsable y toman decisiones informadas para promover autonomía, protección y sostenibilidad en los negocios y en los hogares.</li>
+                    <li><strong>U3: Comercialización de productos y subproductos forestales:</strong> Las participantes aprenden a comercializar productos forestales de forma responsable, diferenciar y posicionar sus productos, fijar precios justos y establecer relaciones de confianza, promoviendo desarrollo económico y sostenibilidad.</li>
+                </ul>
+                <br>
+                <p><strong>⏱️ Duración estimada:</strong> 12 horas</p>
+            </div>
+        </div>
+
+        <!-- Pestaña 2: Conecta -->
+        <div id="pestana2" class="contenido-pestana" style="display: none;">
+            <div class="proposito-fijo"><i class="fa-regular fa-lightbulb"></i> Activar conocimientos previos y generar interés</div>
+            <div class="recursos-grid">
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-message"></i></div>
+                    <h4>Foro: Mis ideas de negocio</h4>
+                    <div class="recurso-tipo">Foro</div>
+                    <p>Comparte un emprendimiento verde que conozcas o te gustaría desarrollar en tu comunidad.</p>
+                </div>
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-solid fa-podcast"></i></div>
+                    <h4>Audio testimonial: Mujeres que emprenden</h4>
+                    <div class="recurso-tipo">Podcast</div>
+                    <p>Escucha la historia de una lideresa que inició un negocio con productos forestales (10 min).</p>
+                </div>
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-question"></i></div>
+                    <h4>Pregunta detonadora</h4>
+                    <div class="recurso-tipo">Reflexión</div>
+                    <p>¿Qué habilidades de liderazgo crees que son necesarias para gestionar un negocio?</p>
+                </div>
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-map"></i></div>
+                    <h4>Mapeo de recursos locales</h4>
+                    <div class="recurso-tipo">Actividad individual</div>
+                    <p>Identifica y dibuja los recursos forestales de tu comunidad que podrían generar productos comercializables.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pestaña 3: Aprende -->
+        <div id="pestana3" class="contenido-pestana" style="display: none;">
+            <div class="proposito-fijo"><i class="fa-regular fa-brain"></i> Conocimientos clave en formato breve y atractivo</div>
+            <div class="recursos-grid">
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-circle-play"></i></div>
+                    <h4>Introducción a los emprendimientos verdes</h4>
+                    <div class="recurso-tipo">Microvideo</div>
+                    <p>Video de 6 min sobre oportunidades de negocio sostenible en el sector forestal.</p>
+                </div>
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-map"></i></div>
+                    <h4>Lienzo Canvas para negocios verdes</h4>
+                    <div class="recurso-tipo">Infografía interactiva / H5P</div>
+                    <p>Plantilla interactiva para diseñar tu modelo de negocio paso a paso.</p>
+                </div>
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-book"></i></div>
+                    <h4>Glosario: Términos de liderazgo y finanzas</h4>
+                    <div class="recurso-tipo">Glosario colaborativo</div>
+                    <p>Define conceptos como presupuesto, ahorro, interés, liderazgo transformador, etc.</p>
+                </div>
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-newspaper"></i></div>
+                    <h4>Guía de comercialización</h4>
+                    <div class="recurso-tipo">Lectura breve</div>
+                    <p>Documento de 4 páginas sobre estrategias de precios justos y canales de venta.</p>
+                </div>
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-window-maximize"></i></div>
+                    <h4>Taller de liderazgo</h4>
+                    <div class="recurso-tipo">Presentación interactiva</div>
+                    <p>Diapositivas con ejercicios prácticos para fortalecer habilidades de comunicación y toma de decisiones.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pestaña 4: Aplica -->
+        <div id="pestana4" class="contenido-pestana" style="display: none;">
+            <div class="proposito-fijo"><i class="fa-regular fa-hand-peace"></i> Consolidar mediante práctica y reflexión comunitaria</div>
+            <div class="recursos-grid">
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-file-pdf"></i></div>
+                    <h4>FTD: Mi lienzo Canvas</h4>
+                    <div class="recurso-tipo">Ficha de Transferencia Directa</div>
+                    <p>Descarga la plantilla y completa tu modelo de negocio para un producto forestal.</p>
+                </div>
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-pen-to-square"></i></div>
+                    <h4>Plan financiero básico</h4>
+                    <div class="recurso-tipo">Tarea</div>
+                    <p>Elabora un presupuesto sencillo para tu emprendimiento (ingresos, gastos, inversión).</p>
+                </div>
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-comments"></i></div>
+                    <h4>Foro: Estrategias de venta</h4>
+                    <div class="recurso-tipo">Foro de intercambio</div>
+                    <p>Comparte cómo comercializas tus productos o qué dificultades enfrentas en la venta.</p>
+                </div>
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-images"></i></div>
+                    <h4>Galería de productos</h4>
+                    <div class="recurso-tipo">Base de datos / Galería</div>
+                    <p>Sube fotos de productos elaborados en tu comunidad (artesanías, café, miel, etc.).</p>
+                </div>
+                <div class="tarjeta-recurso">
+                    <div class="recurso-icono"><i class="fa-regular fa-handshake"></i></div>
+                    <h4>Reunión con otras emprendedoras</h4>
+                    <div class="recurso-tipo">Actividad grupal</div>
+                    <p>Organiza un encuentro para intercambiar experiencias y posibles alianzas comerciales.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pestaña 5: Cierre -->
+        <div id="pestana5" class="contenido-pestana" style="display: none;">
+            <div class="proposito-fijo"><i class="fa-regular fa-flag-checkered"></i> Evaluación, retroalimentación y certificación</div>
+            <div class="cierre-elementos">
+                <div class="cierre-card"><i class="fa-regular fa-pen-to-square" style="color:#1D4D3B; font-size: 2rem;"></i> <h4>Cuestionario final</h4> <p>10 preguntas sobre emprendimiento, liderazgo y comercialización.</p></div>
+                <div class="cierre-card"><i class="fa-regular fa-star" style="color:#F3B33D; font-size: 2rem;"></i> <h4>Encuesta de satisfacción</h4> <p>Tu opinión nos ayuda a mejorar.</p></div>
+                <div class="cierre-card"><i class="fa-regular fa-medal" style="color:#2A6E4F; font-size: 2rem;"></i> <h4>Insignia</h4> <p>“Emprendedora Resiliente” · Se otorga al completar todas las actividades.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <i class="fa-regular fa-copyright"></i> Plantilla MUCAMPAZ · 
+        <a href="#" id="personalizarLink">Instrucciones de personalización</a> · 
+        <i class="fa-solid fa-paint-brush"></i> Diseño para Moodle
+    </footer>
+</div>
+
+<!-- Modal de instrucciones (modificado) -->
+<div id="instruccionesModal" style="display: none; position: fixed; top: 10%; left: 5%; width: 90%; max-width: 500px; background: white; padding: 1.5rem; border-radius: 2rem; box-shadow: 0 30px 60px rgba(0,0,0,0.3); border: 2px solid #F3B33D; z-index: 1000;">
+    <h3 style="color: #1D4D3B; margin-bottom: 1rem;"><i class="fa-regular fa-pencil"></i> Acerca de esta plantilla</h3>
+    <p style="margin-bottom: 1rem; font-size: 0.95rem;">Este módulo está organizado en cinco secciones clave:</p>
+    <ul style="margin-left: 1.5rem; margin-bottom: 1rem; font-size: 0.95rem; color: #1D4D3B;">
+        <li><strong>Datos módulo:</strong> información general (título, objetivo, unidades, competencias, duración).</li>
+        <li><strong>Conecta:</strong> actividades para activar conocimientos previos y generar interés.</li>
+        <li><strong>Aprende:</strong> recursos educativos (videos, infografías, lecturas, glosarios).</li>
+        <li><strong>Aplica:</strong> tareas prácticas, fichas de transferencia, foros de intercambio.</li>
+        <li><strong>Cierre:</strong> evaluación, encuesta de satisfacción e insignia.</li>
+    </ul>
+    <button id="cerrarModal" style="background:#1D4D3B; color:white; border:none; padding:0.7rem 2rem; border-radius: 40px; cursor:pointer; width: 100%; font-weight: 600;">Entendido</button>
+</div>
+<div id="modalOverlay" style="display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.4); z-index:999;" onclick="cerrarModal()"></div>
+
+<script>
+    (function() {
+        const botonesPestana = document.querySelectorAll('.btn-pestana');
+        const contenidos = {
+            1: document.getElementById('pestana1'),
+            2: document.getElementById('pestana2'),
+            3: document.getElementById('pestana3'),
+            4: document.getElementById('pestana4'),
+            5: document.getElementById('pestana5')
+        };
+
+        botonesPestana.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                botonesPestana.forEach(b => b.classList.remove('activa'));
+                btn.classList.add('activa');
+                const pestanaId = btn.getAttribute('data-pestana');
+                for (let i=1; i<=5; i++) {
+                    contenidos[i].style.display = i == pestanaId ? 'block' : 'none';
+                }
+            });
+        });
+
+        const modal = document.getElementById('instruccionesModal');
+        const overlay = document.getElementById('modalOverlay');
+        window.cerrarModal = function() {
+            modal.style.display = 'none';
+            overlay.style.display = 'none';
+        };
+        document.getElementById('personalizarLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.style.display = 'block';
+            overlay.style.display = 'block';
+        });
+        document.getElementById('cerrarModal').addEventListener('click', cerrarModal);
+        overlay.addEventListener('click', cerrarModal);
+    })();
+</script>
+
+</body>
+</html>
