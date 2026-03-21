@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <meta name="description" content="Información completa sobre H5P: qué es, funciones, para qué sirve, y ejemplo práctico de un escenario ramificado incrustado.">
+    <meta name="description" content="Información completa sobre H5P: qué es, funciones, para qué sirve, y ejemplo práctico de una ficha interactiva incrustada.">
     <title>H5P | Contenido interactivo - Guía completa + ejemplo real</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
@@ -240,17 +240,18 @@
         .iframe-container {
             background: #00000010;
             border-radius: 24px;
-            overflow: hidden;
+            overflow-x: auto;
+            overflow-y: hidden;
             margin-top: 15px;
             border: 1px solid var(--border-light);
+            text-align: center;
         }
 
         iframe {
             display: block;
-            width: 100%;
+            max-width: 100%;
             border: none;
-            /* Altura inicial visible, el resizer luego la ajustará dinámicamente */
-            height: 550px;
+            margin: 0 auto;
         }
 
         .note {
@@ -342,44 +343,35 @@
         Puedes añadir contenido H5P a través de plugins en WordPress, actividades en Moodle, o directamente mediante el código iframe que H5P genera. Para un correcto dimensionamiento dinámico, se recomienda incluir el script <code>h5p-resizer.js</code> en la página contenedora.
     </div>
 
-    <!-- EJEMPLO PRÁCTICO: ESCENARIO RAMIFICADO INCORPORADO CON EL CÓDIGO PROPORCIONADO -->
+    <!-- EJEMPLO PRÁCTICO: FICHA INTERACTIVA DESDE H5P.ORG -->
     <div class="example-section" id="ejemplo-vivo">
         <div class="example-header">
-            <h3><i class="fas fa-play-circle"></i> Ejemplo real: Escenario ramificado</h3>
-            <span class="badge" style="background: var(--accent); color: white;">Branching scenario</span>
+            <h3><i class="fas fa-play-circle"></i> Ejemplo real: Ficha de Transferencia</h3>
+            <span class="badge" style="background: var(--accent); color: white;">Actividad interactiva</span>
         </div>
-        <p>El siguiente recurso H5P ha sido incrustado usando el iframe y el script de redimensionado. Es un escenario ramificado interactivo que permite explorar diferentes rutas de aprendizaje.</p>
-        <!-- Contenedor con iframe CORREGIDO: sin style="height:0px" -->
-        <div class="d-flex justify-content-end mb-3"></div>
+        <p>Este recurso ha sido creado con H5P y alojado en <strong>h5p.org</strong>. Es un ejemplo público que muestra cómo se pueden diseñar actividades de transferencia de conocimiento. Puedes interactuar libremente.</p>
         <div class="iframe-container">
-            <iframe
-                src="https://mucampaz.milaulas.com/h5p/embed.php?url=https%3A%2F%2Fmucampaz.milaulas.com%2Fpluginfile.php%2F19%2Fmod_h5pactivity%2Fpackage%2F0%2Fbranching-scenario-43.h5p&amp;component=mod_h5pactivity"
-                name="h5player"
-                width="1122"
-                height="746"
-                allowfullscreen="allowfullscreen"
-                class="h5p-player w-100 border-0"
-                id="69beeb105ec1069beeb105ec121-h5player"
-            ></iframe>
+            <!-- iframe proporcionado por el usuario, con su script resizer -->
+            <iframe src="https://h5p.org/h5p/embed/1558764" width="1091" height="784" frameborder="0" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *" title="Ficha deTransferencia"></iframe>
         </div>
         <div class="note">
-            <i class="fas fa-code"></i> <strong>Script de redimensionado incluido:</strong> el siguiente fragmento garantiza que el iframe ajuste su altura automáticamente al contenido H5P.
-            <pre style="background: var(--code-bg); padding: 8px; border-radius: 12px; margin-top: 12px; font-size: 0.8rem; overflow-x: auto;"><code>&lt;script src="https://mucampaz.milaulas.com/h5p/h5plib/v127/joubel/core/js/h5p-resizer.js"&gt;&lt;/script&gt;</code></pre>
+            <i class="fas fa-code"></i> <strong>Código de incrustación utilizado:</strong> el iframe y el script resizer que proporcionaste. Este script permite que el iframe se ajuste automáticamente al contenido.
+            <pre style="background: var(--code-bg); padding: 8px; border-radius: 12px; margin-top: 12px; font-size: 0.8rem; overflow-x: auto;"><code>&lt;iframe src="https://h5p.org/h5p/embed/1558764" width="1091" height="784" frameborder="0" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *" title="Ficha deTransferencia"&gt;&lt;/iframe&gt;
+&lt;script src="https://h5p.org/sites/all/modules/h5p/library/js/h5p-resizer.js" charset="UTF-8"&gt;&lt;/script&gt;</code></pre>
         </div>
-    </div>
-
-    <div class="concept-list" style="margin-top: -20px;">
-        <i class="fas fa-expand-alt"></i> <strong>¿Por qué usar el resizer?</strong> El script <code>h5p-resizer.js</code> observa cambios en la altura del contenido H5P y redimensiona el iframe padre, proporcionando una experiencia fluida sin scrollbars internos. Es especialmente útil en escenarios ramificados, donde el contenido puede expandirse dinámicamente.
+        <div class="note" style="margin-top: 12px;">
+            <i class="fas fa-lightbulb"></i> <strong>¿Quieres crear el tuyo?</strong> Regístrate gratis en <a href="https://h5p.org" target="_blank">h5p.org</a>, crea tu contenido interactivo y usa la opción "Embed" para obtener un código similar. Luego pégalo en tu página web o LMS.
+        </div>
     </div>
 
     <div class="footer">
         <p><i class="fas fa-heart" style="color: var(--accent);"></i> H5P - Empodera tu enseñanza con contenido interactivo de código abierto.  |  Más info en <a href="https://h5p.org" target="_blank" style="color: var(--accent);">h5p.org</a></p>
-        <p style="font-size: 0.75rem;">Ejemplo incrustado: branching scenario - Página creada con información estructurada y el código solicitado.</p>
+        <p style="font-size: 0.75rem;">Esta página incluye un ejemplo funcional de una ficha interactiva H5P. El script resizer se ha incluido tal como se proporcionó.</p>
     </div>
 </div>
 
 <!-- Script del resizer (proporcionado por el usuario, se coloca al final) -->
-<script src="https://mucampaz.milaulas.com/h5p/h5plib/v127/joubel/core/js/h5p-resizer.js"></script>
+<script src="https://h5p.org/sites/all/modules/h5p/library/js/h5p-resizer.js" charset="UTF-8"></script>
 
 <script>
     // Modo oscuro
@@ -420,26 +412,6 @@
         el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
         observer.observe(el);
     });
-
-    // Respaldo: si el resizer no ajusta el iframe, lo hacemos manualmente
-    const h5pIframe = document.getElementById('69beeb105ec1069beeb105ec121-h5player');
-    if (h5pIframe) {
-        // Escuchar mensajes postMessage del iframe (mecanismo que usa h5p-resizer)
-        window.addEventListener('message', function(event) {
-            if (event.data && event.data.hasOwnProperty('height')) {
-                h5pIframe.style.height = event.data.height + 'px';
-            }
-        });
-        // También intentar forzar después de cargar
-        h5pIframe.addEventListener('load', function() {
-            // Si el resizer no responde, al menos damos una altura por defecto
-            setTimeout(() => {
-                if (h5pIframe.style.height === '0px' || h5pIframe.style.height === '0' || !h5pIframe.style.height) {
-                    h5pIframe.style.height = '600px';
-                }
-            }, 1000);
-        });
-    }
 </script>
 </body>
 </html>
